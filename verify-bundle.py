@@ -34,7 +34,7 @@ import hashlib, json, os, shutil, subprocess, sys, tempfile
 
 # The published reference: every released compose hash and the dstack OS measurements it runs on.
 # Kept in a public git repository (history = audit trail) and served by GitHub Pages.
-REFERENCE_URL = "https://kirikov.github.io/red-review-verify/hashes.json"
+REFERENCE_URL = "https://verify.redtimmy.ai/hashes.json"
 EXPECTED_COMPOSE_HASHES = set(filter(None, os.environ.get("RR_EXPECTED_COMPOSE_HASHES", "").split(",")))
 EXPECTED_OS = []
 FEATURES = {}  # compose hash -> the release's features, e.g. {"out-provenance"}
@@ -192,7 +192,7 @@ def main():
     else:
         if not EXPECTED_COMPOSE_HASHES:
             print(f"UNVERIFIED: the published reference ({reference}) could not be loaded, so which software ran is not checked; "
-                  "pass --reference hashes.json from a clone of github.com/kirikov/red-review-verify")
+                  "pass --reference hashes.json from a clone of github.com/nearai-agent-market/red-review-verify")
             sys.exit(2)
         if logged not in EXPECTED_COMPOSE_HASHES:
             die(f"compose hash {logged} is not a published Red Review release")

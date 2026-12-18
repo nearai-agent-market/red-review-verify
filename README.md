@@ -5,7 +5,7 @@ Red Review runs code reviews and red-team tests of AI agents inside an Intel TDX
 ## Check a bundle
 
 ```sh
-git clone https://github.com/kirikov/red-review-verify && cd red-review-verify
+git clone https://github.com/nearai-agent-market/red-review-verify && cd red-review-verify
 cargo install dcap-qvl-cli          # Intel quote-chain check; without it the result is UNVERIFIED
 unzip evidence.zip -d bundle
 python3 verify-bundle.py bundle --reference hashes.json
